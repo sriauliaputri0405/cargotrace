@@ -116,7 +116,7 @@
                         <td class="p-3"><a href="{{ route('shipments.show', $s) }}" class="text-indigo-600">Detail</a></td>
                     </tr>
                 @empty
-                    <tr><td colspan="8" class="p-3 text-gray-500">Tidak ada shipment yang cocok dengan filter.</td></tr>
+                    <tr><td colspan="{{ auth()->user()->isStaff() ? 9 : 8 }}" class="p-3 text-gray-500">Tidak ada shipment yang cocok dengan filter.</td></tr>
                 @endforelse
             </tbody>
         </table>
