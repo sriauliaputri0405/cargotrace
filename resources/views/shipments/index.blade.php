@@ -22,62 +22,62 @@
         <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{ session('status') }}</div>
     @endif
 
-    <form method="GET" action="{{ route('shipments.index') }}" class="bg-white shadow-sm rounded-lg p-4 mb-4">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <input type="text" name="q" value="{{ request('q') }}" placeholder="No. shipment / customer" class="{{ $field }}">
+    @if (auth()->user()->isStaff())
+        <form method="GET" action="{{ route('shipments.index') }}" class="bg-white shadow-sm rounded-lg p-4 mb-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="No. shipment / customer" class="{{ $field }}">
 
-            <select name="status" class="{{ $field }}">
-                <option value="">Semua status</option>
-                @foreach ($statuses as $st)
-                    <option value="{{ $st }}" @selected(request('status') === $st)>{{ str_replace('_', ' ', $st) }}</option>
-                @endforeach
-            </select>
+                <select name="status" class="{{ $field }}">
+                    <option value="">Semua status</option>
+                    @foreach ($statuses as $st)
+                        <option value="{{ $st }}" @selected(request('status') === $st)>{{ str_replace('_', ' ', $st) }}</option>
+                    @endforeach
+                </select>
 
-            <select name="carrier_id" class="{{ $field }}">
-                <option value="">Semua carrier</option>
-                @foreach ($carriers as $c)
-                    <option value="{{ $c->id }}" @selected((string) request('carrier_id') === (string) $c->id)>{{ $c->name }}</option>
-                @endforeach
-            </select>
+                <select name="carrier_id" class="{{ $field }}">
+                    <option value="">Semua carrier</option>
+                    @foreach ($carriers as $c)
+                        <option value="{{ $c->id }}" @selected((string) request('carrier_id') === (string) $c->id)>{{ $c->name }}</option>
+                    @endforeach
+                </select>
 
-            <select name="delay" class="{{ $field }}">
-                <option value="">Semua (terlambat atau tidak)</option>
-                <option value="delayed" @selected(request('delay') === 'delayed')>Hanya terlambat</option>
-                <option value="ontime" @selected(request('delay') === 'ontime')>Hanya tidak terlambat</option>
-            </select>
+                <select name="delay" class="{{ $field }}">
+                    <option value="">Semua (terlambat atau tidak)</option>
+                    <option value="delayed" @selected(request('delay') === 'delayed')>Hanya terlambat</option>
+                    <option value="ontime" @selected(request('delay') === 'ontime')>Hanya tidak terlambat</option>
+                </select>
 
-            <select name="origin_id" class="{{ $field }}">
-                <option value="">Semua asal</option>
-                @foreach ($locations as $l)
-                    <option value="{{ $l->id }}" @selected((string) request('origin_id') === (string) $l->id)>{{ $l->city }} ({{ $l->country }})</option>
-                @endforeach
-            </select>
+                <select name="origin_id" class="{{ $field }}">
+                    <option value="">Semua asal</option>
+                    @foreach ($locations as $l)
+                        <option value="{{ $l->id }}" @selected((string) request('origin_id') === (string) $l->id)>{{ $l->city }} ({{ $l->country }})</option>
+                    @endforeach
+                </select>
 
-            <select name="destination_id" class="{{ $field }}">
-                <option value="">Semua tujuan</option>
-                @foreach ($locations as $l)
-                    <option value="{{ $l->id }}" @selected((string) request('destination_id') === (string) $l->id)>{{ $l->city }} ({{ $l->country }})</option>
-                @endforeach
-            </select>
+                <select name="destination_id" class="{{ $field }}">
+                    <option value="">Semua tujuan</option>
+                    @foreach ($locations as $l)
+                        <option value="{{ $l->id }}" @selected((string) request('destination_id') === (string) $l->id)>{{ $l->city }} ({{ $l->country }})</option>
+                    @endforeach
+                </select>
 
-            <div>
-                <label class="text-xs text-gray-500">Tiba (rencana) dari</label>
-                <input type="date" name="from" value="{{ request('from') }}" class="{{ $field }}">
+                <div>
+                    <label class="text-xs text-gray-500">Tiba (rencana) dari</label>
+                    <input type="date" name="from" value="{{ request('from') }}" class="{{ $field }}">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-500">Tiba (rencana) sampai</label>
+                    <input type="date" name="to" value="{{ request('to') }}" class="{{ $field }}">
+                </div>
             </div>
-            <div>
-                <label class="text-xs text-gray-500">Tiba (rencana) sampai</label>
-                <input type="date" name="to" value="{{ request('to') }}" class="{{ $field }}">
-            </div>
-        </div>
 
-        <div class="mt-3 flex items-center gap-3">
-            <x-primary-button>Filter</x-primary-button>
-            <a href="{{ route('shipments.index') }}" class="text-sm text-gray-500">Reset</a>
-            @if (auth()->user()->isStaff())
+            <div class="mt-3 flex items-center gap-3">
+                <x-primary-button>Filter</x-primary-button>
+                <a href="{{ route('shipments.index') }}" class="text-sm text-gray-500">Reset</a>
                 <a href="{{ route('shipments.create') }}" class="ms-auto px-4 py-2 bg-gray-800 text-white rounded text-sm">Buat Shipment</a>
-            @endif
-        </div>
-    </form>
+            </div>
+        </form>
+    @endif
 
     <div class="bg-white shadow-sm rounded-lg overflow-x-auto">
         <table class="min-w-full text-sm">
