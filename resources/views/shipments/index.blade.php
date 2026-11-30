@@ -73,7 +73,9 @@
         <div class="mt-3 flex items-center gap-3">
             <x-primary-button>Filter</x-primary-button>
             <a href="{{ route('shipments.index') }}" class="text-sm text-gray-500">Reset</a>
-            <a href="{{ route('shipments.create') }}" class="ms-auto px-4 py-2 bg-gray-800 text-white rounded text-sm">Buat Shipment</a>
+            @if (auth()->user()->isStaff())
+                <a href="{{ route('shipments.create') }}" class="ms-auto px-4 py-2 bg-gray-800 text-white rounded text-sm">Buat Shipment</a>
+            @endif
         </div>
     </form>
 

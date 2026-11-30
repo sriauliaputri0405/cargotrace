@@ -85,11 +85,6 @@ class ShipmentController extends Controller
         $items = $data['items'];
         unset($data['items']);
 
-        // Customer selalu membuat shipment atas namanya sendiri
-        if ($user->isCustomer()) {
-            $data['customer_id'] = $user->id;
-        }
-
         $shipment = $this->service->create($data, $items, $user);
 
         return redirect()->route('shipments.show', $shipment)
