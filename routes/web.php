@@ -105,8 +105,5 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 });
 
-Route::get('/run-migrate-xyz789', function () {
-    \Artisan::call('migrate', ['--force' => true]);
-    return '<pre>' . \Artisan::output() . '</pre>';
-});
+
 require __DIR__.'/auth.php';
