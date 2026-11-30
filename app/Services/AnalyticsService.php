@@ -62,7 +62,7 @@ class AnalyticsService
     {
     return $this->shipmentQuery($filters)
         ->join('carriers', 'carriers.id', '=', 'shipments.carrier_id')
-        ->selectRaw('carriers.id as carrier_id, carriers.name as name, count(*) as total, sum(case when shipments.is_delayed = 1 then 1 else 0 end) as delayed_total')
+        ->selectRaw('carriers.id as carrier_id, carriers.name as name, count(*) as total, sum(case when shipments.is_delayed = true then 1 else 0 end) as delayed_total')
         ->groupBy('carriers.id', 'carriers.name')
         ->orderBy('carriers.name')
         ->get()
